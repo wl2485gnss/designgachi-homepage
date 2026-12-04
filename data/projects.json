@@ -1,0 +1,127 @@
+{
+  "projects": [
+    {
+      "title": "한남동 H 아파트", "id": "hannam-h", "cat": "res", "sub": "", "featured": true,
+      "size": 52, "loc": "서울 용산구", "type": "아파트", "scope": "전체 리모델링", "period": "10주", "year": 2026,
+      "floor": "오크 원목 헤링본", "wall": "석회 미장, 친환경 도장", "ceil": "무몰딩 도장, 간접조명",
+      "desc": "빛이 깊게 드는 남향 집. 벽과 천장의 경계를 지우고, 오크와 석회 미장 두 가지 재료로 집 전체를 정리했습니다.",
+      "shots": [
+        {"room": "현관", "image": "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0"},
+        {"room": "침실", "image": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304"},
+        {"room": "화장실", "image": "https://images.unsplash.com/photo-1600566752355-35792bedcfea"}
+      ]
+    },
+    {
+      "title": "성수동 S 아파트", "id": "seongsu-s", "cat": "res", "sub": "", "featured": true,
+      "size": 34, "loc": "서울 성동구", "type": "아파트", "scope": "전체 리모델링", "period": "7주", "year": 2026,
+      "floor": "원목 마루", "wall": "친환경 도장", "ceil": "평천장 도장, 라인 조명",
+      "desc": "신혼부부를 위한 34평. 거실을 서재 겸 라운지로 바꾸고, 수납은 모두 벽 속에 숨겼습니다.",
+      "shots": [
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1556912173-3bb406ef7e77"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85"},
+        {"room": "침실", "image": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf"},
+        {"room": "화장실", "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14"}
+      ]
+    },
+    {
+      "title": "연희동 단독주택", "id": "yeonhui-house", "cat": "res", "sub": "", "featured": true,
+      "size": 60, "loc": "서울 서대문구", "type": "단독주택", "scope": "전체 리모델링 · 증축", "period": "16주", "year": 2025,
+      "floor": "애쉬 원목, 테라조", "wall": "친환경 도장, 템바보드", "ceil": "노출 목구조, 도장",
+      "desc": "1990년대 단독주택을 고친 프로젝트. 계단실을 열어 세 개 층을 하나의 흐름으로 이었습니다.",
+      "shots": [
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1600573472550-8090b5e0745e"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1560185007-cde436f6a4d0"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8"},
+        {"room": "화장실", "image": "https://images.unsplash.com/photo-1604709177225-055f99402ea3"}
+      ]
+    },
+    {
+      "title": "성수동 카페 온", "id": "cafe-on", "cat": "com", "sub": "cafe", "featured": true,
+      "size": 42, "loc": "서울 성동구", "type": "카페", "scope": "설계 · 시공", "period": "6주", "year": 2025,
+      "floor": "에폭시, 고재 마루", "wall": "노출 벽돌, 도장", "ceil": "노출 천장",
+      "desc": "오래된 창고를 고친 카페. 노출 구조와 식물로 공간의 거친 질감을 그대로 살렸습니다.",
+      "shots": [
+        {"room": "홀", "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24"},
+        {"room": "홀", "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb"},
+        {"room": "라운지", "image": "https://images.unsplash.com/photo-1615873968403-89e068629265"}
+      ]
+    },
+    {
+      "title": "반포동 B 아파트", "id": "banpo-b", "cat": "res", "sub": "", "featured": true,
+      "size": 45, "loc": "서울 서초구", "type": "아파트", "scope": "전체 리모델링", "period": "9주", "year": 2025,
+      "floor": "광폭 원목 마루", "wall": "친환경 도장, 패브릭 패널", "ceil": "우물천장, 간접조명",
+      "desc": "네 식구의 생활 동선을 다시 그린 45평. 다이닝을 집의 중심에 두고 방들을 그 둘레로 배치했습니다.",
+      "shots": [
+        {"room": "현관", "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1554995207-c18c203602cb"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1617806118233-18e1de247200"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1617104678098-de229db51175"},
+        {"room": "화장실", "image": "https://images.unsplash.com/photo-1620626011761-996317b8d101"}
+      ]
+    },
+    {
+      "title": "을지로 오피스", "id": "euljiro-office", "cat": "com", "sub": "office", "featured": true,
+      "size": 120, "loc": "서울 중구", "type": "사무실", "scope": "설계 · 시공 · 가구", "period": "8주", "year": 2025,
+      "floor": "카펫 타일, 에폭시", "wall": "유리 파티션, 도장", "ceil": "노출 천장, 흡음재",
+      "desc": "40명 규모 스타트업 사무실. 고정석 대신 여러 업무 방식에 맞춘 공간들로 나눴습니다.",
+      "shots": [
+        {"room": "업무공간", "image": "https://images.unsplash.com/photo-1497366216548-37526070297c"},
+        {"room": "업무공간", "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2"},
+        {"room": "라운지", "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36"},
+        {"room": "탕비실", "image": "https://images.unsplash.com/photo-1604014237800-1c9102c219da"}
+      ]
+    },
+    {
+      "title": "망원동 M 빌라", "id": "mangwon-m", "cat": "res", "sub": "", "featured": true,
+      "size": 24, "loc": "서울 마포구", "type": "빌라", "scope": "부분 리모델링 · 가구", "period": "5주", "year": 2024,
+      "floor": "강마루", "wall": "친환경 도장", "ceil": "평천장 도장",
+      "desc": "작은 집일수록 덜어내기. 24평 빌라를 밝은 색과 맞춤 가구로 넓게 썼습니다.",
+      "shots": [
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1615874959474-d609969a20ed"},
+        {"room": "서재", "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f"},
+        {"room": "화장실", "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a"}
+      ]
+    },
+    {
+      "title": "판교 P 아파트", "id": "pangyo-p", "cat": "res", "sub": "", "featured": true,
+      "size": 38, "loc": "경기 성남시", "type": "아파트", "scope": "전체 리모델링", "period": "8주", "year": 2024,
+      "floor": "원목 마루", "wall": "친환경 도장, 무늬목", "ceil": "무몰딩 도장",
+      "desc": "재택근무가 많은 가족을 위해 서재를 독립시킨 38평. 거실은 가족이 모이는 곳으로만 남겼습니다.",
+      "shots": [
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1631679706909-1844bbd07221"},
+        {"room": "거실", "image": "https://images.unsplash.com/photo-1615529182904-14819c35db37"},
+        {"room": "주방", "image": "https://images.unsplash.com/photo-1618220179428-22790b461013"},
+        {"room": "안방", "image": "https://images.unsplash.com/photo-1617098900591-3f90928e8c54"},
+        {"room": "침실", "image": "https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4"},
+        {"room": "서재", "image": "https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d"}
+      ]
+    },
+    {
+      "title": "청담동 가구 쇼룸", "id": "cheongdam-showroom", "cat": "com", "sub": "retail", "featured": true,
+      "size": 35, "loc": "서울 강남구", "type": "쇼룸", "scope": "설계 · 시공 · 스타일링", "period": "6주", "year": 2024,
+      "floor": "포세린 타일", "wall": "도장, 석재", "ceil": "평천장, 트랙 조명",
+      "desc": "가구 브랜드의 쇼룸. 실제 집처럼 보이는 장면들로 매장을 구성했습니다.",
+      "shots": [
+        {"room": "매장", "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8"},
+        {"room": "매장", "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace"},
+        {"room": "매장", "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"},
+        {"room": "라운지", "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 가치 — Interior Design Studio</title>
+<meta name="description" content="디자인 가치 인테리어 디자인 스튜디오. 주거공간과 상업공간의 설계와 시공, 현장 사진, 오시는 길, 견적 문의.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#FEFEFD; --ink:#141414; --mute:#76756F; --soft:#F0EFEB; --line:#141414;
+  --lp:clamp(280px,31vw,440px); --pad:22px; --hh:0px;
+  --serif:'Newsreader','Noto Serif KR',Georgia,serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.65 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+img.ld{opacity:1}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.serif{font-family:var(--serif)}
+.mute{color:var(--mute)}
+.u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* ---------- Fixed left panel ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--lp);border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg);z-index:30}
+.logo{display:block;padding:var(--pad) var(--pad) 26px;border-bottom:1px solid var(--line)}
+.logo .mark{display:block;width:min(100%,260px);height:auto;overflow:visible}
+.nav{list-style:none}
+.nav li{border-bottom:1px solid var(--line)}
+.nav a{display:flex;justify-content:space-between;align-items:baseline;padding:13px var(--pad);transition:background .25s}
+.nav a .en{font-family:var(--serif);font-size:15px;font-style:italic;color:var(--mute)}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.nav a.on .en{color:var(--bg)}
+.side-info{margin-top:auto;padding:var(--pad);display:grid;gap:14px}
+.side-info p{color:var(--mute)}
+.side-info .row2{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:12px;color:var(--ink)}
+.clock{font-variant-numeric:tabular-nums}
+.menu-btn{display:none}
+
+/* ---------- Main column ---------- */
+main{margin-left:var(--lp);min-height:100vh}
+#view{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bar{border-bottom:1px solid var(--line);padding:var(--pad)}
+.intro{font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.75vw,25px);line-height:1.42;letter-spacing:-.01em;max-width:46em}
+.intro a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.crumb a:hover{color:var(--ink)}
+.h-title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,58px);line-height:1;letter-spacing:-.03em}
+.h-title i{font-style:italic;font-weight:300}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* image cells */
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.row.one{grid-template-columns:1fr}
+.row>.cell+.cell{border-left:1px solid var(--line)}
+.cell{display:block;padding:var(--pad)}
+.ph{overflow:hidden;background:var(--soft);aspect-ratio:4/5}
+.row.one .ph{aspect-ratio:16/8.4}
+a.cell:hover .ph img,.card:hover .ph img{transform:scale(1.035)}
+.cap{display:grid;grid-template-columns:34px 1fr auto;gap:8px;margin-top:14px;align-items:baseline}
+.cap .no{color:var(--mute);font-variant-numeric:tabular-nums}
+.cap .t{font-weight:500}
+.cap .m{color:var(--mute)}
+a.cell:hover .cap .t,.card:hover .t{text-decoration:underline;text-underline-offset:3px}
+
+/* works filters + grid */
+.filters{border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px var(--pad)}
+.frow+.frow{border-top:1px solid var(--line)}
+.frow .k{width:64px;color:var(--mute)}
+.frow a{color:var(--mute);transition:color .2s}
+.frow a sup{font-size:9px;margin-left:2px}
+.frow a:hover{color:var(--ink)}
+.frow a.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.frow a.off{opacity:.35;pointer-events:none}
+.gwrap{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);margin-right:-1px}
+.grid>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card{display:block;padding:var(--pad)}
+.card .ph{aspect-ratio:4/3}
+.card .t{display:block;margin-top:14px;font-weight:500}
+.card .m{display:flex;justify-content:space-between;color:var(--mute);margin-top:2px}
+.empty{padding:60px var(--pad);color:var(--mute)}
+
+/* project */
+.phead{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.phead>div{padding:var(--pad)}
+.phead>div+div{border-left:1px solid var(--line)}
+.phead .desc{margin-top:26px;font-family:var(--serif);font-size:17px;line-height:1.55;font-weight:300;max-width:30em}
+.spec{display:grid;grid-template-columns:76px 1fr;font-size:12.5px}
+.spec dt,.spec dd{padding:7px 0;border-bottom:1px solid var(--soft)}
+.spec dt{color:var(--mute)}
+.tabs{position:sticky;top:var(--hh);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:13px 18px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap;transition:background .2s,color .2s}
+.tabs button sup{font-size:9px;margin-left:3px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.shots{display:grid;grid-template-columns:1fr 1fr;margin-right:-1px}
+.shot{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--pad)}
+.shot.wide{grid-column:1/-1}
+.shot button{display:block;width:100%;overflow:hidden;background:var(--soft);aspect-ratio:4/3;cursor:zoom-in}
+.shot.wide button{aspect-ratio:16/8.4}
+.shot button:hover img{transform:scale(1.03)}
+.shot figcaption{display:flex;justify-content:space-between;margin-top:12px}
+.shot figcaption span{color:var(--mute);font-variant-numeric:tabular-nums}
+.shot[hidden]{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.pn a{padding:var(--pad);display:grid;gap:4px;transition:background .25s}
+.pn a+a{border-left:1px solid var(--line);text-align:right}
+.pn a:hover{background:var(--soft)}
+.pn .t{font-family:var(--serif);font-size:22px;letter-spacing:-.02em}
+
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.two>*{padding:var(--pad)}
+.two>*+*{border-left:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.cols>*{padding:var(--pad) var(--pad) 40px}
+.cols>*+*{border-left:1px solid var(--line)}
+.cols h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.02em;margin:26px 0 10px}
+.cols p{color:#3c3b37;max-width:24em}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.steps>*{padding:var(--pad) var(--pad) 34px}
+.steps>*+*{border-left:1px solid var(--line)}
+.steps b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;margin:22px 0 6px}
+.steps p{color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.nums>*{padding:var(--pad)}
+.nums>*+*{border-left:1px solid var(--line)}
+.nums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,76px);line-height:1;letter-spacing:-.04em;margin-bottom:10px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px var(--pad);border-bottom:1px solid var(--line);transition:background .3s}
+.cta:hover{background:var(--ink);color:var(--bg)}
+.cta .h-title{font-size:clamp(28px,3vw,44px)}
+.cta .arr{font-family:var(--serif);font-size:40px;transition:transform .3s}
+.cta:hover .arr{transform:translateX(8px)}
+
+/* location */
+.info{display:grid;grid-template-columns:86px 1fr}
+.info dt,.info dd{padding:11px 0;border-bottom:1px solid var(--soft)}
+.info dt{color:var(--mute)}
+.map{height:min(62vh,560px);border-bottom:1px solid var(--line);background:var(--soft)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
+.trans li{list-style:none;display:grid;grid-template-columns:70px 1fr;padding:11px 0;border-bottom:1px solid var(--soft)}
+.trans li span{color:var(--mute)}
+
+/* estimate form */
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-bottom:1px solid var(--line)}
+.est>aside{padding:var(--pad);border-right:1px solid var(--line)}
+.est aside ol{list-style:none;counter-reset:s;margin-top:22px}
+.est aside li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;padding:10px 0;border-top:1px solid var(--soft)}
+.est aside li::before{content:counter(s,decimal-leading-zero);color:var(--mute);font-variant-numeric:tabular-nums}
+form{display:block}
+fieldset{border:0;border-bottom:1px solid var(--line);padding:var(--pad);display:grid;grid-template-columns:150px 1fr;gap:18px 20px}
+fieldset:last-of-type{border-bottom:0}
+legend{float:left;width:100%;margin-bottom:6px;font-family:var(--serif);font-size:21px;letter-spacing:-.02em}
+legend+*{clear:both}
+.fl{padding-top:9px}
+.fl .req{color:#9A3B2C;margin-left:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #c9c8c1;cursor:pointer;transition:all .2s}
+.chip span:hover{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip input:focus-visible+span{outline:1px solid var(--ink);outline-offset:3px}
+.inp{width:100%;min-height:42px;padding:9px 0;border:0;border-bottom:1px solid #c9c8c1;background:transparent;border-radius:0;transition:border-color .2s}
+.inp:focus{outline:0;border-color:var(--ink)}
+select.inp{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%23141414'/%3E%3C/svg%3E") no-repeat right 4px center;cursor:pointer}
+textarea.inp{min-height:120px;resize:vertical;line-height:1.6}
+.inline{display:flex;align-items:center;gap:12px}
+.inline .inp{max-width:140px}
+.hint{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.err{display:none;margin-top:6px;font-size:12px;color:#9A3B2C}
+.bad .err{display:block}
+.bad .inp{border-color:#9A3B2C}
+.bad .chip span{border-color:#d7a59c}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.agree input{margin-top:4px;accent-color:var(--ink);width:15px;height:15px}
+.submit{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:var(--pad);border-top:1px solid var(--line)}
+.submit .btn{min-height:50px;padding:0 30px;font-size:14px}
+.submit .btn:disabled{opacity:.5;cursor:wait}
+.send-err{margin:0 var(--pad) var(--pad);padding:12px 14px;border:1px solid #9A3B2C;color:#9A3B2C}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.demo{display:inline-block;margin-top:14px;padding:4px 10px;background:var(--soft);font-size:12px;color:var(--mute)}
+.done{padding:60px var(--pad)}
+.done dl{margin-top:28px;max-width:560px}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1fr auto;gap:20px;padding:var(--pad);font-size:11.5px;color:var(--mute)}
+.foot p+p{margin-top:2px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(254,254,253,.985);display:grid;grid-template-rows:auto 1fr;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb-top{display:flex;justify-content:space-between;gap:16px;padding:16px var(--pad);border-bottom:1px solid var(--line)}
+.lb-top .c{font-variant-numeric:tabular-nums;color:var(--mute)}
+.lb-stage{position:relative;padding:24px 80px;display:flex;align-items:center;justify-content:center;min-height:0}
+.lb-stage img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.lb-nav{position:absolute;top:0;bottom:0;width:80px;font-family:var(--serif);font-size:30px;display:flex;align-items:center;justify-content:center}
+.lb-nav:hover{background:var(--soft)}
+.lb-nav.p{left:0}.lb-nav.n{right:0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps>*:nth-child(4){border-left:0}
+  .steps>*:nth-child(n+4){border-top:1px solid var(--line)}
+  .est{grid-template-columns:1fr}
+  .est>aside{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:900px){
+  :root{--hh:57px;--pad:16px}
+  .side{position:sticky;top:0;width:auto;height:var(--hh);flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{border:0;padding:0 var(--pad);display:flex;align-items:baseline;gap:10px}
+  .logo .mark{width:auto;height:38px}
+  .menu-btn{white-space:nowrap;display:flex;align-items:center;gap:8px;margin-left:auto;height:100%;padding:0 var(--pad);border-left:1px solid var(--line)}
+  .menu-btn i{display:block;width:18px;height:1px;background:var(--ink);box-shadow:0 5px 0 var(--ink);transform:translateY(-2.5px)}
+  .nav{position:fixed;top:var(--hh);left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:block}
+  .nav li:last-child{border-bottom:0}
+  .nav a{padding:16px var(--pad);font-size:15px}
+  .side-info{display:none}
+  main{margin-left:0}
+  .phead,.two{grid-template-columns:1fr}
+  .phead>div+div,.two>*+*{border-left:0;border-top:1px solid var(--line)}
+  .cols{grid-template-columns:1fr}
+  .cols>*+*{border-left:0;border-top:1px solid var(--line)}
+  .lb-stage{padding:16px}
+  .lb-nav{width:44px;background:rgba(250,250,247,.7)}
+}
+@media (max-width:600px){
+  .row{grid-template-columns:1fr}
+  .row>.cell+.cell{border-left:0;border-top:1px solid var(--line)}
+  .row .ph{aspect-ratio:4/4.6}
+  .row.one .ph{aspect-ratio:4/3.4}
+  .grid,.shots{grid-template-columns:1fr}
+  .shot.wide button{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps>*{border-left:0!important;border-top:1px solid var(--line)}
+  .steps>*:nth-child(even){border-left:1px solid var(--line)!important}
+  .steps>*:nth-child(-n+2){border-top:0}
+  .nums{grid-template-columns:1fr}
+  .nums>*+*{border-left:0;border-top:1px solid var(--line)}
+  fieldset{grid-template-columns:1fr;gap:6px 0}
+  fieldset .fl{padding-top:14px}
+  .half{grid-template-columns:1fr}
+  .submit{flex-direction:column;align-items:stretch}
+  .submit .btn{justify-content:center}
+  .pn .t{font-size:17px}
+  .foot{grid-template-columns:1fr}
+  .frow .k{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="side">
+  <a class="logo" href="#/" aria-label="디자인 가치 홈">
+    <svg class="mark" viewBox="3 16 139 54" role="img" aria-label="DESIGN 가치" xmlns="http://www.w3.org/2000/svg">
+      <path d="M90 33.6V30.6L114 22.5L138 31.8V67.4H129.8" fill="none" stroke="#EFA756" stroke-width="2.2" stroke-linejoin="miter"/>
+      <path d="M5.6 55.2V67H126.6" fill="none" stroke="#2E2E2E" stroke-width="1.25"/>
+      <text x="13" y="62.7" font-size="7.8" font-weight="300" fill="#3A3A3A" textLength="49" lengthAdjust="spacing" style="font-family:var(--sans)">DESIGN</text>
+      <g fill="none" stroke="#1F1F1F" stroke-width="2.7">
+        <path d="M70 42H82.2V48C82.2 54.5 77.5 59.5 70.6 62.3"/>
+        <path d="M90.2 37.6V63.6M91.4 49.5H95.8"/>
+        <path d="M105 38.4H116.2" stroke-width="2.1"/>
+        <path d="M100.8 45.2H119.2" stroke-width="2.4"/>
+        <path d="M111 46.5V52.6"/>
+        <path d="M110.6 52.2C109.4 56.6 106 60 100.4 62"/>
+        <path d="M111.4 52.2C112.6 56.6 116 60 121.6 62"/>
+        <path d="M125.6 18.4V63.6" stroke-width="2.9"/>
+      </g>
+    </svg>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span>메뉴</span><i></i></button>
+  <ul class="nav" id="nav">
+    <li><a href="#/works" data-k="works"><span>작업</span><span class="en">Works</span></a></li>
+    <li><a href="#/about" data-k="about"><span>회사 소개</span><span class="en">Studio</span></a></li>
+    <li><a href="#/location" data-k="location"><span>오시는 길</span><span class="en">Location</span></a></li>
+    <li><a href="#/estimate" data-k="estimate"><span>견적 문의</span><span class="en">Estimate</span></a></li>
+  </ul>
+  <div class="side-info">
+    <p id="sideInfo"></p>
+    <div class="row2"><span>Daegu</span><span class="clock" id="clock">--:--:--</span></div>
+  </div>
+</header>
+
+<main id="main"><div id="view"></div></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="현장 사진 크게 보기">
+  <div class="lb-top"><span id="lbTitle"></span><span class="c" id="lbCount"></span><button id="lbClose">닫기 ✕</button></div>
+  <div class="lb-stage">
+    <button class="lb-nav p" id="lbPrev" aria-label="이전 사진">←</button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav n" id="lbNext" aria-label="다음 사진">→</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   내용(현장, 사진, 회사 정보)은 data/projects.json, data/site.json 에 있습니다.
+   관리자 페이지(/admin)에서 고치면 이 파일들이 바뀌고, 홈페이지는 그 내용을 읽어 그립니다.
+   ========================================================= */
+/* 견적 문의 접수 주소 — form-backend/Code.gs 를 구글 Apps Script 웹 앱으로 배포한 뒤 그 URL을 넣으세요.
+   비어 있으면 '미리보기 모드'로 동작하며 실제로 전송되지 않습니다. */
+const FORM={endpoint:''};
+
+/* 사진 주소 → 화면 크기에 맞춘 주소.
+   관리자 페이지로 올린 사진(/images/uploads/…)은 Netlify 이미지 변환으로 자동으로 줄여서 보냅니다. */
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const U=(src,w=1400)=>{
+  if(!src)return '';
+  if(/images\.unsplash\.com/.test(src))return `${src.split('?')[0]}?auto=format&fit=crop&w=${w}&q=75`;
+  if(/^https?:/.test(src)||LOCAL)return src;
+  return `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&q=75`;
+};
+
+const CATS={
+  /* 주거공간은 실(방)별로 나눕니다. 여기 순서대로 필터가 표시되고, 사진이 없는 실은 자동으로 숨겨집니다. */
+  res:{name:'주거공간',en:'Residential',rooms:['현관','거실','주방','안방','침실','드레스룸','화장실','서재','발코니']},
+  /* 업종을 추가하면 admin/config.yml 의 '업종' 선택지에도 같은 값을 추가하세요. */
+  com:{name:'상업공간',en:'Commercial',subs:{cafe:'카페·F&B',office:'오피스',retail:'리테일·쇼룸',clinic:'병원·클리닉',academy:'학원·교육',etc:'기타'}}
+};
+
+let PROJECTS=[], SITE={branches:[]};
+const byId=id=>PROJECTS.find(p=>p.id===id);
+const cover=p=>p.shots[0][1];
+const pad2=n=>String(n).padStart(2,'0');
+const m2=py=>(py*3.3058).toFixed(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=(id,w,alt,eager)=>`<img src="${U(id,w)}" alt="${esc(alt)}" ${eager?'':'loading="lazy"'} decoding="async" onload="this.classList.add('ld')">`;
+const subLabel=p=>CATS[p.cat].subs&&CATS[p.cat].subs[p.sub]||'';
+const phoneTxt=p=>esc(String(p||'').replace(/-/g,'.'));
+const telHref=p=>'tel:'+String(p||'').replace(/[^\d+]/g,'');
+const mainB=()=>SITE.branches[0]||{};
+
+/* data/*.json 읽기 — 관리자 페이지에서 비워둔 칸이 있어도 깨지지 않게 정리 */
+async function loadData(){
+  const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+  const [s,p]=await Promise.all([get('data/site.json'),get('data/projects.json')]);
+  SITE={...s,branches:(s.branches||[]).filter(b=>b&&b.name)};
+  const used=new Set();
+  PROJECTS=(p.projects||[]).filter(x=>x&&x.title).map((x,i)=>{
+    const o={};
+    for(const k of ['title','loc','type','scope','period','floor','wall','ceil','desc'])o[k]=esc(x[k]||'');
+    o.cat=CATS[x.cat]?x.cat:'res';
+    o.sub=x.sub||'';
+    o.size=Number(x.size)||'';
+    o.year=Number(x.year)||'';
+    o.featured=x.featured!==false;
+    let id=String(x.id||'').toLowerCase().replace(/[^a-z0-9-]/g,'')||'p'+(i+1);
+    while(used.has(id))id+='-'+(i+1);used.add(id);o.id=id;
+    o.shots=(x.shots||[]).filter(s=>s&&s.image).map(s=>[esc(s.room||'기타'),esc(s.image)]);
+    return o;
+  }).filter(o=>o.shots.length);
+}
+
+/* ---------- Views ---------- */
+function home(){
+  let list=PROJECTS.filter(p=>p.featured);if(!list.length)list=PROJECTS;
+  const rows=[];
+  for(let i=0,two=true;i<list.length;two=!two){const n=two&&i+1<list.length?2:1;rows.push(list.slice(i,i+n).map((p,k)=>[p,i+k]));i+=n}
+  const cell=([p,i],one)=>`<a class="cell" href="#/project/${p.id}">
+    <div class="ph">${im(cover(p),one?1800:1100,p.title,i<2)}</div>
+    <div class="cap"><span class="no">${pad2(i+1)}</span><span class="t">${p.title}</span><span class="m">${CATS[p.cat].name}${p.size?` · ${p.size}평`:''}</span></div></a>`;
+  const intro=esc(SITE.intro||'').replace('견적을 문의해주세요','<a href="#/estimate">견적을 문의해주세요</a>');
+  return `<section class="bar"><p class="intro">${intro}</p></section>
+  ${rows.map(r=>`<div class="row${r.length===1?' one':''}">${r.map(c=>cell(c,r.length===1)).join('')}</div>`).join('')}
+  <a class="cta" href="#/works"><span class="h-title">모든 작업 <i>보기</i></span><span class="arr">→</span></a>`;
+}
+
+function works(cat,sub){
+  if(!CATS[cat]) cat='all';
+  const C=CATS[cat];
+  const inCat=PROJECTS.filter(p=>cat==='all'||p.cat===cat);
+  const roomShots=r=>inCat.flatMap(p=>p.shots.filter(s=>s[0]===r).map(s=>({p,room:s[0],id:s[1]})));
+  if(cat==='all'||(C.rooms?!C.rooms.includes(sub):!C.subs[sub])) sub='all';
+  const cnt=c=>PROJECTS.filter(p=>c==='all'||p.cat===c).length;
+  const catRow=`<div class="frow"><span class="k">공간</span>
+    <a href="#/works" class="${cat==='all'?'on':''}">전체<sup>${cnt('all')}</sup></a>
+    ${Object.entries(CATS).map(([k,v])=>`<a href="#/works/${k}" class="${cat===k?'on':''}">${v.name}<sup>${cnt(k)}</sup></a>`).join('')}</div>`;
+  let subRow='';
+  if(cat==='res') subRow=`<div class="frow"><span class="k">실별</span>
+    <a href="#/works/res" class="${sub==='all'?'on':''}">전체<sup>${inCat.length}</sup></a>
+    ${C.rooms.map(r=>{const n=roomShots(r).length;return n?`<a href="#/works/res/${encodeURIComponent(r)}" class="${sub===r?'on':''}">${r}<sup>${n}</sup></a>`:''}).join('')}</div>`;
+  if(cat==='com') subRow=`<div class="frow"><span class="k">업종</span>
+    <a href="#/works/com" class="${sub==='all'?'on':''}">전체<sup>${inCat.length}</sup></a>
+    ${Object.entries(C.subs).map(([k,v])=>{const n=inCat.filter(p=>p.sub===k).length;return `<a href="#/works/com/${k}" class="${sub===k?'on':''}${n?'':' off'}">${v}<sup>${n}</sup></a>`}).join('')}</div>`;
+  const title=cat==='all'?'Works <i>작업</i>':`${C.en} <i>${C.name}</i>`;
+  const head=(label,t)=>`<section class="bar"><p class="label">${label}</p><h1 class="h-title" style="margin-top:10px">${t}</h1></section>
+  <nav class="filters" aria-label="작업 분류">${catRow}${subRow}</nav>`;
+
+  /* 주거 > 실별: 모든 주거 현장에서 그 실의 사진만 모아서 보여줌 */
+  if(cat==='res'&&sub!=='all'){
+    const shots=roomShots(sub);
+    return head(`${shots.length} photos · ${new Set(shots.map(s=>s.p.id)).size} projects`,`${C.name} <i>${sub}</i>`)+
+    `<div class="gwrap"><div class="grid">${shots.map(s=>`<a class="card" href="#/project/${s.p.id}/${encodeURIComponent(s.room)}">
+      <div class="ph">${im(s.id,900,`${s.p.title} ${s.room}`)}</div>
+      <span class="t">${s.p.title}</span>
+      <span class="m"><span>${s.room} · ${s.p.size}평</span><span>${s.p.year}</span></span></a>`).join('')}</div></div>`;
+  }
+
+  const list=inCat.filter(p=>sub==='all'||p.sub===sub);
+  return head(`${list.length} projects`,title)+
+  (list.length?`<div class="gwrap"><div class="grid">${list.map(p=>`<a class="card" href="#/project/${p.id}">
+    <div class="ph">${im(cover(p),900,p.title)}</div>
+    <span class="t">${p.title}</span>
+    <span class="m"><span>${[p.type,p.size&&p.size+'평'].filter(Boolean).join(' · ')}</span><span>${p.year}</span></span></a>`).join('')}</div></div>`:`<p class="empty">해당 분류의 작업이 아직 없습니다.</p>`);
+}
+
+function project(id){
+  const p=byId(id); if(!p) return notFound();
+  const rooms=[...new Set(p.shots.map(s=>s[0]))];
+  const i=PROJECTS.indexOf(p), prev=PROJECTS[(i-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length];
+  return `<section class="bar"><nav class="crumb" aria-label="위치"><a href="#/works">작업</a><span>/</span><a href="#/works/${p.cat}">${CATS[p.cat].name}</a>${subLabel(p)?`<span>/</span><a href="#/works/${p.cat}/${p.sub}">${subLabel(p)}</a>`:''}</nav></section>
+  <section class="phead">
+    <div><p class="label">${CATS[p.cat].en} — ${p.year}</p><h1 class="h-title" style="margin-top:14px">${p.title}</h1><p class="desc">${p.desc}</p></div>
+    <div><dl class="spec">${[['면적',p.size&&`${p.size}평 (${m2(p.size)}㎡)`],['위치',p.loc],['유형',p.type],['범위',p.scope],['공사 기간',p.period],['완공',p.year],['바닥',p.floor],['벽체',p.wall],['천장',p.ceil]]
+      .filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
+  </section>
+  <div class="tabs" role="tablist" aria-label="실별 사진">
+    <button class="on" data-room="all" role="tab" aria-selected="true">전체<sup>${p.shots.length}</sup></button>
+    ${rooms.map(r=>`<button data-room="${r}" role="tab" aria-selected="false">${r}<sup>${p.shots.filter(s=>s[0]===r).length}</sup></button>`).join('')}
+  </div>
+  <div class="gwrap"><div class="shots" id="shots">${p.shots.map((s,k)=>`<figure class="shot${k===0?' wide':''}" data-room="${s[0]}">
+    <button data-shot="${k}" aria-label="${s[0]} 사진 크게 보기">${im(s[1],k===0?1800:1100,`${p.title} ${s[0]}`,k<3)}</button>
+    <figcaption>${s[0]}<span>${pad2(k+1)} / ${pad2(p.shots.length)}</span></figcaption></figure>`).join('')}</div></div>
+  <nav class="pn" aria-label="다른 프로젝트"><a href="#/project/${prev.id}"><span class="mute">← 이전</span><span class="t">${prev.title}</span></a><a href="#/project/${next.id}"><span class="mute">다음 →</span><span class="t">${next.title}</span></a></nav>
+  <a class="cta" href="#/estimate"><span class="h-title">비슷한 공간을 <i>계획 중이신가요?</i></span><span class="arr">→</span></a>`;
+}
+
+function about(){
+  return `<section class="bar"><p class="label">Studio</p><h1 class="h-title" style="margin-top:10px">회사 <i>소개</i></h1></section>
+  <section class="bar"><p class="intro">우리는 공간을 꾸미기보다 정리하는 일에 가깝다고 생각합니다. 사는 사람의 하루를 먼저 듣고, 필요 없는 것을 덜어낸 뒤, 남은 것을 좋은 재료와 정확한 시공으로 마무리합니다. 설계한 팀이 현장까지 직접 맡기 때문에, 도면과 완성된 공간이 다르지 않습니다.</p></section>
+  <div class="row"><div class="cell"><div class="ph">${im('https://images.unsplash.com/photo-1600585154526-990dced4db0d',1100,'스튜디오 작업 공간',true)}</div></div><div class="cell"><div class="ph">${im('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde',1100,'완성된 주거 공간',true)}</div></div></div>
+  <section class="cols">
+    <div><span class="label">01</span><h3>먼저 듣기</h3><p>첫 상담은 도면보다 생활 이야기로 시작합니다. 아침 동선, 수납 습관, 좋아하는 빛까지 기록합니다.</p></div>
+    <div><span class="label">02</span><h3>덜어내기</h3><p>유행하는 장식 대신 오래 봐도 질리지 않는 비율과 재료를 고릅니다. 그래서 공간이 조용하고 넓어 보입니다.</p></div>
+    <div><span class="label">03</span><h3>끝까지 책임지기</h3><p>설계 팀이 시공 관리까지 직접 맡고, 완공 후 1년 동안 무상으로 점검합니다.</p></div>
+  </section>
+  <section class="bar"><p class="label">Process 진행 과정</p></section>
+  <section class="steps">
+    <div><span class="label">Step 01</span><b>상담</b><p>견적 문의 후 1–2일 안에 연락드리고 방문 상담을 잡습니다.</p></div>
+    <div><span class="label">Step 02</span><b>실측 · 제안</b><p>현장 실측 후 공간 계획과 예상 견적을 함께 제안합니다.</p></div>
+    <div><span class="label">Step 03</span><b>설계</b><p>도면, 마감재, 조명 계획을 확정하고 계약합니다.</p></div>
+    <div><span class="label">Step 04</span><b>시공</b><p>전담 현장 관리자가 매주 진행 상황을 사진으로 공유합니다.</p></div>
+    <div><span class="label">Step 05</span><b>완공 · 관리</b><p>함께 점검하며 인계하고, 1년 동안 사후 관리합니다.</p></div>
+  </section>
+  <section class="nums">
+    <div><b>${SITE.since?new Date().getFullYear()-SITE.since:'—'}</b><span class="mute">Years ${SITE.since?SITE.since+'년부터':''}</span></div>
+    <div><b>240+</b><span class="mute">Projects 완료한 현장</span></div>
+    <div><b>18</b><span class="mute">People 디자이너 · 현장 관리자</span></div>
+  </section>
+  <a class="cta" href="#/estimate"><span class="h-title">견적 <i>문의하기</i></span><span class="arr">→</span></a>`;
+}
+
+function location_(){
+  const B=SITE.branches, mapB=B.find(b=>b.map&&b.address);
+  const q=b=>encodeURIComponent(b.address);
+  return `<section class="bar"><p class="label">Location</p><h1 class="h-title" style="margin-top:10px">오시는 <i>길</i></h1></section>
+  ${mapB?`<div class="map"><iframe title="디자인 가치 ${esc(mapB.name)} 위치 지도" src="https://maps.google.com/maps?q=${q(mapB)}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`:''}
+  <section class="two">${B.map(b=>`
+    <div><p class="label" style="margin-bottom:14px">${esc(b.name)}</p><dl class="info">
+      ${b.address?`<dt>주소</dt><dd>${esc(b.address)}</dd>`:''}
+      ${b.phone?`<dt>전화</dt><dd><a class="u" href="${telHref(b.phone)}">${phoneTxt(b.phone)}</a></dd>`:''}
+      ${b.hours?`<dt>운영 시간</dt><dd>${esc(b.hours)}</dd>`:''}</dl>
+      ${b.map&&b.address?`<div class="btns"><a class="btn" href="https://map.naver.com/p/search/${q(b)}" target="_blank" rel="noopener">네이버 지도 ↗</a><a class="btn" href="https://map.kakao.com/?q=${q(b)}" target="_blank" rel="noopener">카카오맵 ↗</a></div>`:''}
+    </div>`).join('')}
+  </section>
+  <section class="bar"><p class="mute">방문 상담은 예약제로 운영합니다. 오시기 전에 <a class="u" href="#/estimate">견적 문의</a> 또는 전화로 일정을 잡아 주세요.</p></section>`;
+}
+
+function estimate(){
+  return `<section class="bar"><p class="label">Estimate</p><h1 class="h-title" style="margin-top:10px">견적 <i>문의</i></h1></section>
+  <section class="est">
+    <aside><p class="intro" style="font-size:18px">공간 정보를 알려주시면 영업일 1–2일 안에 담당 디자이너가 연락드립니다.</p>
+      <ol><li>문의 접수</li><li>전화 상담 · 방문 일정 조율</li><li>현장 실측</li><li>공간 제안 · 상세 견적</li></ol>
+      ${mainB().phone?`<p class="mute" style="margin-top:22px">급한 문의는 <a class="u" href="${telHref(mainB().phone)}">${phoneTxt(mainB().phone)}</a>로 전화 주세요.</p>`:''}</aside>
+    <div id="formWrap">${estimateForm()}</div>
+  </section>`;
+}
+function estimateForm(){
+  const chips=(name,arr,type='radio')=>`<div class="chips">${arr.map(v=>`<label class="chip"><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join('')}</div>`;
+  return `<form id="estForm" novalidate>
+    <fieldset><legend>공간 정보</legend>
+      <span class="fl">공간 유형<span class="req">*</span></span>
+      <div data-f="space">${chips('space',['주거공간','상업공간'])}<span class="err">공간 유형을 선택해 주세요.</span></div>
+      <label class="fl" for="bType">건물 형태</label>
+      <div><select class="inp" id="bType" name="bType"><option value="">공간 유형을 먼저 선택해 주세요</option></select></div>
+      <label class="fl" for="area">면적<span class="req">*</span></label>
+      <div data-f="area"><div class="inline"><input class="inp" id="area" name="area" type="number" min="1" max="2000" inputmode="numeric" placeholder="예: 34"><span>평</span><span class="mute" id="m2">— ㎡</span></div><span class="err">면적을 입력해 주세요.</span><span class="hint">공급면적 기준으로 적어 주세요.</span></div>
+      <label class="fl" for="addr">현장 주소</label>
+      <div><input class="inp" id="addr" name="addr" type="text" placeholder="예: 대구 수성구 범어동 (동까지만 적어도 됩니다)"></div>
+    </fieldset>
+    <fieldset><legend>공사 내용</legend>
+      <span class="fl">공사 범위</span>
+      <div>${chips('scope',['전체 리모델링','부분 시공 (주방·욕실 등)','디자인·설계만','가구·스타일링'],'checkbox')}<span class="hint">여러 개를 선택할 수 있습니다.</span></div>
+      <label class="fl" for="budget">예산</label>
+      <div><select class="inp" id="budget" name="budget"><option value="">선택해 주세요</option><option>3천만 원 미만</option><option>3천만 – 5천만 원</option><option>5천만 – 1억 원</option><option>1억 – 2억 원</option><option>2억 원 이상</option><option>아직 정하지 않음</option></select></div>
+      <label class="fl" for="start">희망 착공 시기</label>
+      <div><input class="inp" id="start" name="start" type="month"></div>
+      <label class="fl" for="plan">도면 · 참고 사진</label>
+      <div data-f="plan"><input id="plan" name="plan" type="file" accept="image/*,.pdf" multiple style="padding:8px 0"><span class="err">이미지나 PDF만, 최대 5개 · 합계 10MB까지 첨부할 수 있습니다.</span><span class="hint">평면도나 원하는 분위기의 사진이 있으면 첨부해 주세요. (이미지·PDF, 최대 5개 · 합계 10MB)</span></div>
+    </fieldset>
+    <fieldset><legend>연락처</legend>
+      <label class="fl" for="name">이름<span class="req">*</span></label>
+      <div data-f="name"><input class="inp" id="name" name="name" type="text" autocomplete="name"><span class="err">이름을 입력해 주세요.</span></div>
+      <label class="fl" for="tel">연락처<span class="req">*</span></label>
+      <div class="half"><div data-f="tel"><input class="inp" id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"><span class="err">연락 가능한 번호를 입력해 주세요.</span></div>
+        <div data-f="email"><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="이메일 (선택)"><span class="err">이메일 형식을 확인해 주세요.</span></div></div>
+      <label class="fl" for="msg">문의 내용</label>
+      <div><textarea class="inp" id="msg" name="msg" placeholder="가족 구성, 꼭 바꾸고 싶은 부분, 좋아하는 분위기 등을 자유롭게 적어 주세요."></textarea></div>
+    </fieldset>
+    <div class="submit"><div data-f="agree"><label class="agree"><input type="checkbox" name="agree" id="agree"><span>개인정보 수집 · 이용에 동의합니다. <span class="mute">(이름, 연락처, 이메일 — 상담 목적, 상담 완료 후 1년 보관)</span></span></label><span class="err">개인정보 수집에 동의해 주세요.</span></div>
+      <button class="btn fill" type="submit">문의 보내기 →</button></div>
+    <p class="send-err" id="sendErr" role="alert" hidden></p>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </form>`;
+}
+
+function notFound(){return `<section class="bar"><h1 class="h-title">페이지를 찾을 수 <i>없습니다</i></h1><p style="margin-top:18px"><a class="u" href="#/">홈으로 돌아가기</a></p></section>`}
+function footer(){
+  const co=['디자인 가치 Design Gachi',SITE.ceo&&'대표 '+esc(SITE.ceo),SITE.bizno&&'사업자등록번호 '+esc(SITE.bizno),SITE.email&&`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`].filter(Boolean).join(' · ');
+  return `<footer class="foot"><div><p>${co}</p>${SITE.branches.map(b=>`<p>${esc(b.name)} ${esc(b.address||'')}${b.phone?' · '+phoneTxt(b.phone):''}</p>`).join('')}</div><p>© ${new Date().getFullYear()} Design Gachi</p></footer>`;
+}
+function renderSide(){
+  const b=mainB();
+  document.getElementById('sideInfo').innerHTML=b.name?`${esc(b.name)} · ${esc(b.address||'')}<br>${[b.phone&&phoneTxt(b.phone),b.hours&&esc(b.hours)].filter(Boolean).join(' · ')}`:'';
+}
+
+/* ---------- Behaviour ---------- */
+const view=document.getElementById('view');
+const nav=document.getElementById('nav'), menuBtn=document.getElementById('menuBtn');
+function setMenu(open){nav.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.firstElementChild.textContent=open?'닫기':'메뉴'}
+menuBtn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+
+function route(){
+  const [a='',b,c]=location.hash.replace(/^#\/?/,'').split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});
+  let html,key=a,title='';
+  switch(a){
+    case 'works':html=works(b||'all',c||'all');title='작업';break;
+    case 'project':{const p=byId(b);html=project(b);key='works';title=p?p.title:'';break}
+    case 'about':html=about();title='회사 소개';break;
+    case 'location':html=location_();title='오시는 길';break;
+    case 'estimate':html=estimate();title='견적 문의';break;
+    default:html=home();key='';
+  }
+  view.innerHTML=html+footer();
+  view.style.animation='none';void view.offsetWidth;view.style.animation='';
+  nav.querySelectorAll('a').forEach(l=>{const on=l.dataset.k===key;l.classList.toggle('on',on);on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current')});
+  document.title=(title?title+' — ':'')+'디자인 가치 Interior Studio';
+  view.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});
+  setMenu(false);window.scrollTo({top:0,behavior:'instant'});
+  if(a==='project')bindProject(byId(b),c);
+  if(a==='estimate')bindForm();
+}
+
+/* project: room tabs + lightbox */
+let lbList=[],lbIdx=0,lbProject=null;
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+function bindProject(p,room){
+  if(!p)return;lbProject=p;
+  const tabs=view.querySelector('.tabs'),figs=[...view.querySelectorAll('.shot')];
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    const r=b.dataset.room;let first=true;
+    figs.forEach(f=>{const show=r==='all'||f.dataset.room===r;f.hidden=!show;f.classList.remove('wide');if(show&&first){if(r==='all')f.classList.add('wide');first=false}});
+    const top=tabs.getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(tabs).top||0);
+    if(scrollY>top)window.scrollTo({top,behavior:'smooth'});
+  });
+  view.querySelector('#shots').addEventListener('click',e=>{
+    const b=e.target.closest('[data-shot]');if(!b)return;
+    lbList=figs.filter(f=>!f.hidden).map(f=>+f.querySelector('[data-shot]').dataset.shot);
+    lbIdx=lbList.indexOf(+b.dataset.shot);openLb();
+  });
+  /* #/project/아이디/주방 처럼 실 이름이 붙어 오면 그 탭을 열고 사진 위치로 이동 */
+  const pre=room&&[...tabs.querySelectorAll('button')].find(x=>x.dataset.room===room);
+  if(pre){pre.click();window.scrollTo({top:tabs.getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(tabs).top||0),behavior:'instant'})}
+}
+function showLb(){const k=lbList[lbIdx],s=lbProject.shots[k];lbImg.classList.remove('ld');lbImg.onload=()=>lbImg.classList.add('ld');lbImg.src=U(s[1],2000);lbImg.alt=`${lbProject.title} ${s[0]}`;
+  document.getElementById('lbTitle').innerHTML=`${lbProject.title} — ${s[0]}`;document.getElementById('lbCount').textContent=`${pad2(lbIdx+1)} / ${pad2(lbList.length)}`}
+function openLb(){showLb();lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+function stepLb(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
+document.getElementById('lbClose').onclick=closeLb;
+document.getElementById('lbPrev').onclick=()=>stepLb(-1);
+document.getElementById('lbNext').onclick=()=>stepLb(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1)});
+let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)stepLb(d<0?1:-1);tx=null});
+
+/* estimate form */
+const BTYPES={'주거공간':['아파트','단독주택','빌라 · 연립','오피스텔','기타'],'상업공간':['카페 · 음식점','사무실','매장 · 쇼룸','병원 · 클리닉','기타']};
+function bindForm(){
+  const f=document.getElementById('estForm');
+  const field=n=>f.querySelector(`[data-f="${n}"]`);
+  f.addEventListener('change',e=>{
+    if(e.target.name==='space'){const s=document.getElementById('bType');s.innerHTML='<option value="">선택해 주세요</option>'+BTYPES[e.target.value].map(v=>`<option>${v}</option>`).join('')}
+    const box=e.target.closest('[data-f]');if(box)box.classList.remove('bad');
+  });
+  f.area.addEventListener('input',()=>{const v=+f.area.value;document.getElementById('m2').textContent=v>0?`≈ ${m2(v)}㎡`:'— ㎡';field('area').classList.remove('bad')});
+  ['name','tel','email'].forEach(n=>f[n].addEventListener('input',()=>field(n).classList.remove('bad')));
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f.dataset.busy)return;
+    const v={space:f.space.value,area:f.area.value.trim(),name:f.name.value.trim(),tel:f.tel.value.trim(),email:f.email.value.trim(),agree:f.agree.checked};
+    const bad=[];
+    if(!v.space)bad.push('space');
+    if(!(+v.area>0))bad.push('area');
+    if(!v.name)bad.push('name');
+    if(v.tel.replace(/\D/g,'').length<9)bad.push('tel');
+    if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))bad.push('email');
+    if(!v.agree)bad.push('agree');
+    const files=[...f.plan.files];
+    if(files.length>5||files.reduce((s,x)=>s+x.size,0)>10*1024*1024||files.some(x=>!/^image\/|^application\/pdf$/.test(x.type)))bad.push('plan');
+    f.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('bad',bad.includes(x.dataset.f)));
+    if(bad.length){const first=field(bad[0]);first.scrollIntoView({behavior:'smooth',block:'center'});const i=first.querySelector('input');if(i)i.focus({preventScroll:true});return}
+    const scope=[...f.querySelectorAll('[name=scope]:checked')].map(x=>x.value).join(', ');
+    const data={space:v.space,bType:f.bType.value,area:v.area,addr:f.addr.value.trim(),scope,budget:f.budget.value,start:f.start.value,
+      name:v.name,tel:v.tel,email:v.email,msg:f.msg.value.trim(),website:f.website.value};
+    const demo=!FORM.endpoint;
+    const btn=f.querySelector('[type=submit]'),errBox=document.getElementById('sendErr');
+    errBox.hidden=true;
+    if(!demo){
+      f.dataset.busy='1';btn.disabled=true;btn.textContent='보내는 중…';
+      try{
+        data.files=await Promise.all(files.map(readFile));
+        const res=await fetch(FORM.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+        const r=await res.json();
+        if(!r.ok)throw new Error(r.error||'failed');
+      }catch(err){
+        console.error('견적 문의 전송 실패',err);
+        errBox.textContent='문의를 보내지 못했습니다. 잠시 후 다시 시도하시거나 '+String(mainB().phone||'').replace(/-/g,'.')+'로 전화 주세요.';errBox.hidden=false;
+        btn.disabled=false;btn.textContent='문의 보내기 →';delete f.dataset.busy;return;
+      }
+    }
+    document.getElementById('formWrap').innerHTML=`<div class="done"><p class="label">Received</p><h2 class="h-title" style="margin-top:12px">문의가 <i>접수되었습니다</i></h2>
+      ${demo?'<span class="demo">미리보기 모드 — 접수 주소(FORM.endpoint)가 비어 있어 실제로 전송되지 않았습니다.</span>':''}
+      <p style="margin-top:18px;max-width:34em">${esc(v.name)}님, 감사합니다. 영업일 1–2일 안에 ${esc(v.tel)}로 연락드리겠습니다.</p>
+      <dl class="spec"><dt>공간</dt><dd>${esc(v.space)}${f.bType.value?' · '+esc(f.bType.value):''}</dd><dt>면적</dt><dd>${esc(v.area)}평 (${m2(+v.area)}㎡)</dd>
+      <dt>범위</dt><dd>${esc(scope||'—')}</dd>${files.length?`<dt>첨부</dt><dd>${files.length}개</dd>`:''}<dt>예산</dt><dd>${esc(f.budget.value||'—')}</dd><dt>착공</dt><dd>${esc(f.start.value||'—')}</dd></dl>
+      <div class="btns"><a class="btn" href="#/works">작업 둘러보기</a><button class="btn" id="again">다시 작성하기</button></div></div>`;
+    document.getElementById('again').onclick=()=>{document.getElementById('formWrap').innerHTML=estimateForm();bindForm()};
+    document.getElementById('formWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+
+const readFile=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({name:file.name,type:file.type,data:String(r.result).split(',')[1]});r.onerror=()=>no(r.error);r.readAsDataURL(file)});
+
+/* Seoul clock */
+const fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const clock=document.getElementById('clock');
+const tick=()=>clock.textContent=fmt.format(new Date());tick();setInterval(tick,1000);
+
+loadData().then(()=>{renderSide();addEventListener('hashchange',route);route()}).catch(err=>{
+  console.error('내용을 불러오지 못했습니다',err);
+  view.innerHTML='<section class="bar"><p class="intro">내용을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p></section>';
+});
+</script>
+</body>
+</html>
